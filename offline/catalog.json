@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "home": {
+    "repo": "TTKK-TK.github.io",
+    "commit": "890bb4cc5a72835c335c572ec72bc132a82ed57b",
+    "include": ["index.html", "en/index.html", "mark.svg", "site.mjs", "style.css", "assets"]
+  },
+  "projects": [
+    {
+      "repo": "ToneWeft",
+      "commit": "5de1446cd71b060c61109d68e09501d6751388c0",
+      "include": ["index.html", "style.css", "mark.svg", "web", "core", "assets", "docs"]
+    },
+    {
+      "repo": "BasinSketch",
+      "commit": "7db89d0d3a11be889bc31fb901b3ffa2f77e6d55",
+      "include": ["index.html", "style.css", "mark.svg", "web", "contrast", "examples", "docs"]
+    },
+    {
+      "repo": "FrameQuarry",
+      "commit": "a3f9746327df0b93a479c287bd6c56201696f206",
+      "include": [
+        "index.html",
+        "style.css",
+        "app.mjs",
+        "sw.js",
+        "offline-manifest.js",
+        "lib",
+        "assets",
+        "compare",
+        "transitions",
+        "docs"
+      ]
+    },
+    {
+      "repo": "QueueWeave",
+      "commit": "e03c434856743ab7c3a4f44e7191c7f914f5106c",
+      "include": ["index.html", "mark.svg", "web", "shifts", "examples", "docs"]
+    },
+    {
+      "repo": "FolioDelta",
+      "commit": "a5dfe3540696039f5aebdc8ce238c4d2fb9086d0",
+      "include": [
+        "index.html",
+        "report.html",
+        "figures.html",
+        "site.css",
+        "workbench",
+        "examples",
+        "downloads",
+        "docs"
+      ]
+    },
+    {
+      "repo": "BranchGlass",
+      "commit": "b27dd478d8e6a94102d215affaf153075c907629",
+      "include": [
+        "index.html",
+        "style.css",
+        "mark.svg",
+        "app.mjs",
+        "lib",
+        "bisect",
+        "recovery",
+        "docs",
+        "tests/bisect.test.mjs"
+      ]
+    },
+    {
+      "repo": "TraceTrellis",
+      "commit": "95b877b2fbdb188b94cc839d18db502fc1fae298",
+      "include": [
+        "index.html",
+        "style.css",
+        "mark.svg",
+        "app.mjs",
+        "worker.mjs",
+        "lib",
+        "assets",
+        "docs"
+      ]
+    }
+  ],
+  "runtime": {
+    "name": "pyodide-0.29.5.tgz",
+    "url": "https://registry.npmjs.org/pyodide/-/pyodide-0.29.5.tgz",
+    "bytes": 5598317,
+    "sha256": "6749b10ee515a1458ecea36d860c8ce2a48366e85b3f92d749ad1840e4aff181",
+    "integrity": "sha512-TkYrUv9m8QmfImADKRmpwZulL48E0uUaBSO+dvRQKyAJc0qh9gu7jn8btyHPh3NZm1r2IH2YrJhIr7Q2B9urAw=="
+  }
+}
