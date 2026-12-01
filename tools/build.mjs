@@ -205,9 +205,10 @@ export function render(locale) {
     l.title +
     '</h1><p>' +
     escape(l.intro) +
-    '</p><a class="cta" href="#projects">' +
+    '</p><div class="hero-actions"><a class="cta" href="#projects">' +
     l.browse +
-    ' ↓</a></div>' +
+    ' ↓</a><a class="offline-link" href="https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/offline-v1.0.0">' +
+    (locale==='en'?'Download the offline kit':'下载离线版') + ' ↗</a></div></div>' +
     '<figure class="showcase"><div class="stage"><img class="under" src="' +
     p +
     'assets/depth.jpg" width="822" height="466" alt="' +

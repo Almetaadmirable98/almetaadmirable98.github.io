@@ -121,6 +121,8 @@ header {
   font-weight: 600;
   font-size: 14px;
 }
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.offline-link { color: var(--brand); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .showcase {
   margin: 0;
   border: 1px solid #a8b3a4;

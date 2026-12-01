@@ -4,6 +4,8 @@
 
 七个工具都有可运行演示、源码和可复现的验证方法。首页可以拖动地图分隔线，在同一块地形的两张实测截图之间切换。目录按用途筛选，也可以搜索技术和作品名。
 
+**[下载 Windows x64 离线版（13.0 MB）](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/download/offline-v1.0.0/TTKK-Portfolio-windows-x64.zip)** · [Linux、Apple 芯片 Mac 和校验清单](https://github.com/TTKK-TK/TTKK-TK.github.io/releases/tag/offline-v1.0.0)。解压后打开 `Portfolio.exe`，七个工具及 Word 比较所需的运行包都从本机读取。[构建与断网验收](offline/README.md)
+
 ## 本地预览
 
 ```sh
