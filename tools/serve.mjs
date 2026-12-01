@@ -7,6 +7,7 @@ const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
 };
@@ -20,7 +21,7 @@ const server = createServer(async (req, res) => {
     let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (path.endsWith('/')) path += 'index.html';
     if (
-      !/^\/(?:(?:en\/)?index\.html|(?:style\.css|site\.mjs|mark\.svg)|assets\/[a-z]+\.jpg)$/.test(path)
+      !/^\/(?:(?:en\/)?index\.html|checks\/(?:(?:en\/)?index\.html|[\w-]+\.(?:css|mjs|json))|data\/projects\.mjs|(?:style\.css|site\.mjs|mark\.svg)|assets\/[a-z]+\.jpg)$/.test(path)
     )
       throw Error();
     const content = await readFile(resolve(root, '.' + path));

@@ -273,7 +273,8 @@ export function render(locale) {
     '"></span></section>' +
     '<section id="verification"><div class="sectionhead"><h2>' +
     l.how +
-    '</h2></div><p class="explain">' +
+    '</h2><a class="offline-link" href="'+p+(locale==='en'?'checks/en/':'checks/')+'">'+
+    (locale==='en'?'Build and deployment records':'查看提交、测试与部署记录')+' ↗</a></div><p class="explain">' +
     l.howText +
     '</p><table><tbody>' +
     methods +
