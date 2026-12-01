@@ -36,3 +36,11 @@ node tools/checks-browser.mjs
 ```
 
 Omit the repository names on the first command to capture every catalog entry. The snapshot command writes a temporary file and then replaces the JSON. The build and test commands do not contact the GitHub API. For browser checks, install Playwright with a compatible Chromium, or set `PLAYWRIGHT_MODULE` and `BROWSER_BIN` to existing installations. Set `CHECKS_TEST_URL` to a matching deployed portfolio root to exercise its real HTML in the same suite. The refresh regression cases in this suite supply controlled API responses for a stale commit and a rate limit. `CHECKS_SCREENSHOTS` optionally saves the initial desktop view.
+
+## Manually publish a fresh snapshot
+
+Under Actions, select **Refresh public verification records**, choose the `main` branch and run the workflow. It has a manual trigger only. The runner reads each current branch, checks both corresponding workflow attempts and their jobs, probes the demo root, then rereads every branch tip before publication. Terminal failures and skipped tasks keep their actual conclusions. Incomplete jobs get a bounded wait. If the evidence is still incomplete, the workflow exits without changing the stored snapshot.
+
+The runner’s ephemeral token is passed to Node for requests to the exact `https://api.github.com` origin. Redirects are disabled. Demo HEAD requests use no authentication. If GitHub restricts an installation’s access to another public repository’s Actions metadata, that public GET can be retried without credentials. The browser does not import the runner code.
+
+The final step can append only `checks/snapshot.json`, `checks/index.html` and `checks/en/index.html`. GitHub rejects the commit if the dispatched parent is no longer the branch tip. A timestamp-only refresh makes no commit. GitHub may suppress downstream push workflows for commits written by its Actions token; the new HTML is served by the next Pages deployment. [GitHub commit mutation](https://docs.github.com/en/graphql/reference/commits#createcommitonbranch)

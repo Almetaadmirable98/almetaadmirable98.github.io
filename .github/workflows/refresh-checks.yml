@@ -1,0 +1,33 @@
+name: Refresh public verification records
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: portfolio-manual-verification-records
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'TTKK-TK/TTKK-TK.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Read the dispatched public commit without credentials
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          git init --quiet
+          git remote add origin https://github.com/TTKK-TK/TTKK-TK.github.io.git
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Collect, validate and append the three generated files
+        env:
+          CHECKS_GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/checks-action.mjs
