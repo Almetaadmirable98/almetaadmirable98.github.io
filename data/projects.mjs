@@ -1,6 +1,11 @@
 // All demonstrations, screenshots and verification links refer to repositories under TTKK-TK.
 export const projects = [
   {
+    repo:'SlotMosaic',category:'model',image:'slot',tech:'C++20 · WebAssembly · HiGHS',path:'',evidence:'docs/SCENARIOS.md',
+    zh:{title:'课表修复台',desc:'临时封闭一间教室，找出最少要挪几场课。可以查看冲突原因并导出日历。',measure:'16 场示例中，维修至少要挪 3 场',alt:'棱镜工坊开放周的修复课表，光学校准室第 2 节关闭，移动的课程以暖色显示。'},
+    en:{title:'Timetable repair workbench',desc:'Close a room for one period, prove how few sessions must move, inspect conflicts and export a calendar.',measure:'One room closure requires three moves among 16 sessions',alt:'Repaired timetable for an original workshop scenario, with a closed room period and relocated sessions.'}
+  },
+  {
     repo: 'ToneWeft',
     category: 'media',
     image: 'tone',

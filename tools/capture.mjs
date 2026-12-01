@@ -14,6 +14,7 @@ const browser = await chromium.launch({
   executablePath: process.env.BROWSER_BIN || undefined,
 });
 const jobs = [
+  {repo:'SlotMosaic',file:'slot',selector:'.sheet',ready:()=>document.getElementById('proof')?.textContent==='已证明最优'},
   {
     repo: 'BasinSketch',
     file: 'basin',

@@ -39,7 +39,7 @@ try {
   await page.locator('#divider').fill('79');
   assert.equal(await page.locator('.stage').evaluate((e) => e.style.getPropertyValue('--split')), '79%');
   await page.locator('[data-filter="media"]').click();
-  assert.equal(await cards.count(), 2);
+  assert.equal(await cards.count(), projects.filter(p=>p.category==='media').length);
   await page.locator('#query').fill('FFT');
   assert.equal(await cards.count(), 1);
   await page.locator('#query').fill('not-a-project');
@@ -59,7 +59,7 @@ try {
     await page.setViewportSize({ width, height: 850 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('[data-filter="model"]').click();
-    assert.equal(await cards.count(), 2);
+    assert.equal(await cards.count(), projects.filter(p=>p.category==='model').length);
     await page.locator('[data-filter="all"]').click();
   }
   assert.deepEqual(errors, []);
