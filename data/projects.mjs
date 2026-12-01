@@ -85,7 +85,7 @@ export const projects = [
     category: 'dev',
     image: 'folio',
     tech: 'Python · OOXML',
-    path: 'figures.html',
+    path: 'workbench/',
     evidence: 'docs/FIGURES.md',
     zh: {
       title: 'Word 文档对照',
