@@ -7,4 +7,4 @@ The archive includes the original, unmodified npm package `pyodide@0.29.5` under
 - [Emscripten 4.0.9 sources](https://github.com/emscripten-core/emscripten/tree/4.0.9) · [Emscripten notices](notices/Emscripten-LICENSE.txt)
 - [StackFrame source vendored by Pyodide](https://github.com/pyodide/pyodide/tree/05804b32e55628ad2269655f3c5a097fb4a966ee/src/js/vendor/stackframe) · [StackFrame notice](notices/StackFrame-LICENSE.txt)
 
-QueueWeave includes Go's browser support library and the accompanying notice at `site/QueueWeave/web/go/LICENSE`. Editions containing a compiled Go launcher include the toolchain's license at `notices/Go-LICENSE.txt`. The seven applications, fixtures and portfolio gallery come from the named public commits in `SOURCES.json`.
+QueueWeave includes Go's browser support library and the accompanying notice at `site/QueueWeave/web/go/LICENSE`. Editions containing a compiled Go launcher include the toolchain's license at `notices/Go-LICENSE.txt`. The eight applications, fixtures and portfolio gallery come from the named public commits in `SOURCES.json`.

@@ -3,6 +3,7 @@
 import argparse
 import base64
 import hashlib
+from html import escape
 import io
 import json
 import os
@@ -102,6 +103,16 @@ def git_files(root, entry):
 
 
 def normalize_links(html, projects):
+    html = re.sub(
+        r'(<a class="offline-link" href=")https://github\.com/TTKK-TK/TTKK-TK\.github\.io/releases/tag/offline-v[\d.]+(">)下载离线版 ↗',
+        r"\1/about.html\2离线版说明",
+        html,
+    )
+    html = re.sub(
+        r'(<a class="offline-link" href=")https://github\.com/TTKK-TK/TTKK-TK\.github\.io/releases/tag/offline-v[\d.]+(">)Download the offline kit ↗',
+        r"\1/about.html\2Offline edition details",
+        html,
+    )
     for rec in projects:
         name = rec["repo"]
         html = html.replace('href="' + WEB_ROOT + name + "/", 'href="/' + name + "/")
@@ -193,6 +204,20 @@ def assemble(source_root, runtime_path, catalog):
     add("site/FolioDelta/vendor/" + r["name"], runtime)
     for notice in sorted((HERE / "notices").glob("*.txt")):
         add("notices/" + notice.name, notice.read_bytes())
+    links = "".join(
+        f'<li><a href="/{escape(rec["repo"])}/">{escape(rec["repo"])}</a> · <code>{escape(rec["commit"][:12])}</code></li>'
+        for rec in catalog["projects"]
+    )
+    about = (
+        '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>本地作品集 · Offline edition</title><link href="/style.css" rel="stylesheet"><main class="inner">'
+        "<h1>本地作品集 / Offline edition</h1><p>这些项目均从本机启动。网页里的在线核验刷新和 GitHub 源码链接需要网络。</p>"
+        "<p>All project demos run on this computer. Live verification refreshes and GitHub source links require internet access.</p><ul>"
+        + links
+        + "</ul><p>完整源码提交和改写的资源路径见解压目录里的 SOURCES.json；每个文件的校验值见 SHA256SUMS。</p>"
+        '<p><a href="/">回到作品集</a> · <a href="/en/">English portfolio</a></p></main></html>\n'
+    )
+    add("site/about.html", about.encode())
     add("THIRD-PARTY.md", (HERE / "THIRD-PARTY.md").read_bytes())
     add("START.txt", (HERE / "START.txt").read_bytes())
     add(

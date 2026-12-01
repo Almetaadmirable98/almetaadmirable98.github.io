@@ -1,9 +1,9 @@
-TTKK-TK · 七个工具的离线作品集
+TTKK-TK · 八个工具的离线作品集
 
 完整解压 ZIP，在解压后的目录里启动 Portfolio.exe（Windows）或 Portfolio（macOS/Linux）。页面会在默认浏览器打开。保留 site 文件夹与启动器的相对位置。关闭启动器窗口或按 Ctrl+C 可以停止本机服务。
 
-网页里的剪片、频谱处理、地形、排队、Git 练习、性能轨迹和 Word 比较都可使用这个包内的样例。Word 比较页的 Python 也在包内。首次打开就可以断网。开发者主页和指向 GitHub 源码的链接需要互联网。
+网页里的排课、剪片、频谱处理、地形、排队、Git 练习、性能轨迹和 Word 比较都可使用这个包内的样例。Word 比较页的 Python 也在包内。首次打开就可以断网。开发者主页、GitHub 源码和核验页的手动在线刷新需要互联网。
 
-Portable portfolio: extract the entire ZIP and start the included Portfolio launcher. It serves the bundled site over a loopback address in your browser. Keep site/ beside the launcher. Use Ctrl+C to stop the local server. All seven demo applications and the Python Word-comparison runtime are included; external source links lead to GitHub.
+Portable portfolio: extract the entire ZIP and start the included Portfolio launcher. It serves the bundled site over a loopback address in your browser. Keep site/ beside the launcher. Use Ctrl+C to stop the local server. All eight demo applications and the Python Word-comparison runtime are included. Source links and optional live verification refreshes lead to GitHub.
 
 SOURCES.json identifies the exact upstream commits and records the handful of local link and runtime-path adaptations. SHA256SUMS lists every other file in this archive. THIRD-PARTY.md and notices/ carry the runtime notices and source links.

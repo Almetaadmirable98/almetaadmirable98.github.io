@@ -24,6 +24,7 @@ var mediaTypes = map[string]string{
 	".json": "application/json", ".wasm": "application/wasm", ".pyz": "application/zip",
 	".wav": "audio/wav", ".webm": "video/webm", ".mp4": "video/mp4", ".svg": "image/svg+xml",
 	".gz": "application/gzip", ".cpuprofile": "application/json", ".asc": "text/plain; charset=utf-8",
+	".tif": "image/tiff", ".tiff": "image/tiff", ".fqs": "application/octet-stream", ".ics": "text/calendar; charset=utf-8",
 }
 
 func mediaType(name string) string {
