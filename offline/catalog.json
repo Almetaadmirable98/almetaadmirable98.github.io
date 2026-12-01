@@ -2,23 +2,41 @@
   "version": 1,
   "home": {
     "repo": "TTKK-TK.github.io",
-    "commit": "890bb4cc5a72835c335c572ec72bc132a82ed57b",
-    "include": ["index.html", "en/index.html", "mark.svg", "site.mjs", "style.css", "assets"]
+    "commit": "da2857b1540656e2eb51066dac2bfb2433de917f",
+    "include": [
+      "index.html",
+      "en/index.html",
+      "mark.svg",
+      "site.mjs",
+      "style.css",
+      "assets",
+      "checks",
+      "data/projects.mjs"
+    ]
   },
   "projects": [
     {
       "repo": "ToneWeft",
-      "commit": "5de1446cd71b060c61109d68e09501d6751388c0",
+      "commit": "9d0df365f895b3e50107141caea7e8a90beb2e61",
       "include": ["index.html", "style.css", "mark.svg", "web", "core", "assets", "docs"]
     },
     {
       "repo": "BasinSketch",
-      "commit": "7db89d0d3a11be889bc31fb901b3ffa2f77e6d55",
-      "include": ["index.html", "style.css", "mark.svg", "web", "contrast", "examples", "docs"]
+      "commit": "a859e129c8687128ffc8ff86b5e801ce69ca4a3f",
+      "include": [
+        "index.html",
+        "style.css",
+        "mark.svg",
+        "web",
+        "contrast",
+        "examples",
+        "docs",
+        "storage"
+      ]
     },
     {
       "repo": "FrameQuarry",
-      "commit": "a3f9746327df0b93a479c287bd6c56201696f206",
+      "commit": "07acb2242dfcf43776cca34102e713db591e7650",
       "include": [
         "index.html",
         "style.css",
@@ -29,17 +47,18 @@
         "assets",
         "compare",
         "transitions",
-        "docs"
+        "docs",
+        "cues"
       ]
     },
     {
       "repo": "QueueWeave",
-      "commit": "e03c434856743ab7c3a4f44e7191c7f914f5106c",
+      "commit": "bc401e8e96f303095fa7b13b6608f4ac6b8d346c",
       "include": ["index.html", "mark.svg", "web", "shifts", "examples", "docs"]
     },
     {
       "repo": "FolioDelta",
-      "commit": "a5dfe3540696039f5aebdc8ce238c4d2fb9086d0",
+      "commit": "98c726362c6baa8f2f445c31173a00e04a6f5c99",
       "include": [
         "index.html",
         "report.html",
@@ -48,12 +67,13 @@
         "workbench",
         "examples",
         "downloads",
-        "docs"
+        "docs",
+        "links.html"
       ]
     },
     {
       "repo": "BranchGlass",
-      "commit": "b27dd478d8e6a94102d215affaf153075c907629",
+      "commit": "922c76fec42617bb206ddd397bf03e3fd0cd0c78",
       "include": [
         "index.html",
         "style.css",
@@ -68,7 +88,7 @@
     },
     {
       "repo": "TraceTrellis",
-      "commit": "95b877b2fbdb188b94cc839d18db502fc1fae298",
+      "commit": "7decf8ad9466566cb815300611354c90c9cf46a7",
       "include": [
         "index.html",
         "style.css",
@@ -79,6 +99,11 @@
         "assets",
         "docs"
       ]
+    },
+    {
+      "repo": "SlotMosaic",
+      "commit": "8d1b570dbed819f607910326279f6351d3dcd7a8",
+      "include": ["index.html", "style.css", "mark.svg", "web", "resilience", "examples", "docs"]
     }
   ],
   "runtime": {

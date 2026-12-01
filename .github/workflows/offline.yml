@@ -48,10 +48,16 @@ jobs:
       - run: python offline/verify_zip.py release/TTKK-Portfolio-${{ matrix.label }}.zip --extract bundle
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - if: runner.os == 'Linux'
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox
       - if: runner.os == 'Windows'
-        run: npx playwright install chromium
+        run: npx playwright install chromium webkit
       - run: node offline/smoke.mjs bundle/${{ matrix.binary }} bundle/site
+      - if: runner.os == 'Linux'
+        run: node offline/smoke.mjs bundle/${{ matrix.binary }} bundle/site
+        env: {BROWSER_ENGINE: firefox}
+      - if: runner.os == 'Windows'
+        run: node offline/smoke.mjs bundle/${{ matrix.binary }} bundle/site
+        env: {BROWSER_ENGINE: webkit}
   publish:
     needs: [bundle, native]
     runs-on: ubuntu-latest
@@ -62,5 +68,32 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: offline-packages, path: release}
       - run: python offline/release.py "$GITHUB_REF_NAME" release offline/RELEASE.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+  apple-native:
+    name: Verify the published Apple arm64 download
+    needs: publish
+    if: github.repository == 'TTKK-TK/TTKK-TK.github.io' && github.ref == 'refs/tags/offline-v1.1.0'
+    runs-on: macos-26
+    timeout-minutes: 15
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Prepare native Chromium
+        run: |
+          test "$(uname -m)" = arm64
+          test "$(node -p process.arch)" = arm64
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx --no-install playwright install chromium
+      - name: Read back release assets and run the verified launcher offline
+        run: python offline/mac_verify.py
         env:
           GH_TOKEN: ${{ github.token }}
